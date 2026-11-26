@@ -1,0 +1,138 @@
+version: "v0.4"
+
+project:
+  name: "OEIS A212334: Peter Bala's mod p^5 and mod p^(3r+3) supercongruence conjectures"
+  description: >-
+    For n >= 1 let a(n) = Sum_{k=0}^{n-1} C(n, k) C(n-1, k) C(n+k-1, k)^2 and a(0) = 1
+    (OEIS A212334). This package gives original machine-checked proofs of both of Peter
+    Bala's open supercongruence conjectures on a(n): a(p) ≡ 1 (mod p^5) for every prime
+    p >= 5 (conjecture_1, Dec 12, 2021), and a(p^r) ≡ a(p^{r-1}) (mod p^{3r+3}) for every
+    prime p >= 5 and integer r >= 2 (conjecture_2, Oct 13, 2022).
+  authors:
+    - name: "Tanner Clary"
+      github: "tanclary"
+  responsible_maintainers:
+    - name: "Tanner Clary"
+      github: "tanclary"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Proofs of Peter Bala's supercongruence conjectures on OEIS A212334"
+    authors:
+      - name: "Tanner Clary"
+        github: "tanclary"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First proof of both of Peter Bala's supercongruence conjectures on OEIS A212334.
+      Searches in November 2026 across OEIS A212334, arXiv, Palomar, and public Lean
+      and OEIS-proof repositories found no earlier informal or formal proof of either
+      conjecture. The proof rewrites (k!)^4 T(n, k) = n^3 (n - k) Prod_{j=1}^{k-1}
+      (n^2 - j^2)^2 so linear harmonic sums cancel identically, strips powers of p
+      purely over Z to expand coprime-index terms in ZMod p^(3r+3), and telescopes
+      p-divisible indices via a step-down product identity across p-adic valuation slices.
+  - title: "OEIS A212334: Number of balanced neighbor-step words over a 4-ary alphabet"
+    authors:
+      - "Alois P. Heinz"
+      - "Peter Bala"
+    id: "https://oeis.org/A212334"
+    type: "web discussion"
+    location: "Peter Bala's comments of Dec 12, 2021 and Oct 13, 2022"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Defines a(n) and states Peter Bala's two open supercongruence conjectures:
+      a(p) ≡ 1 (mod p^5) for primes p >= 5, and a(p^r) ≡ a(p^(r-1)) (mod p^(3r+3)) for
+      primes p >= 5 and r >= 2.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/OEIS/212334.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/5cbd509e2a2adf4c1ae47d2599e44ae26c36362b/FormalConjectures/OEIS/212334.lean"
+    relationship: "builds-on"
+    note: >-
+      Challenge.lean copies the definition a and the theorem statements conjecture_1 and
+      conjecture_2 verbatim from this file at commit 5cbd509e2a2adf4c1ae47d2599e44ae26c36362b,
+      where both declarations are tagged @[category research open] with sorry.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11A07"
+    - "11B65"
+    - "05A10"
+
+status:
+  scope: >-
+    The selected theorems are OeisA212334.conjecture_1 and OeisA212334.conjecture_2, with
+    the definition OeisA212334.a copied verbatim from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OeisA212334.conjecture_1"
+      file: "OeisA212334/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "OeisA212334.conjecture_2"
+      file: "OeisA212334/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-3-pro"
+      framework: "Jetski"
+      tool_setup: >-
+        Jetski developed the mathematical proof, Lean 4 formalization, and Palomar package
+        under the direction of Tanner Clary. Tanner Clary is the human author and
+        responsible maintainer.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material in discovering the proof and writing the Lean
+    formalization. The conjectures are due to Peter Bala (OEIS A212334).
+
+fidelity:
+  divergences: >-
+    None. Challenge.lean copies the Formal Conjectures definition a and theorem statements
+    conjecture_1 and conjecture_2 verbatim; only the FormalConjecturesUtil import,
+    attributes, test lemmas and docstrings are omitted.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified via strict Lean build (--wfail), Lean Comparator against Challenge.lean,
+    and axiom checks confirming only [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "OeisA212334"
+  statements:
+    - source: >-
+        "It appears that for primes p >= 5, a(p) ≡ 1 (mod p^5)." (Peter Bala, OEIS A212334,
+        Dec 12, 2021).
+      lean: "OeisA212334.conjecture_1"
+      module: "OeisA212334.Solution"
+      status: "proved"
+    - source: >-
+        "Conjecture: for r >= 2, and all primes p >= 5, a(p^r) ≡ a(p^(r-1)) (mod p^(3r+3))."
+        (Peter Bala, OEIS A212334, Oct 13, 2022).
+      lean: "OeisA212334.conjecture_2"
+      module: "OeisA212334.Solution"
+      status: "proved"

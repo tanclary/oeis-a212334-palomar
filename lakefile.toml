@@ -1,0 +1,17 @@
+name = "oeisA212334"
+version = "0.1.0"
+defaultTargets = ["OeisA212334"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "OeisA212334"
+srcDir = "."
+globs = ["OeisA212334.+"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "ccbef15ebdb41c2addfac682131f83c75904c3c1"
